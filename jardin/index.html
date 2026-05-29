@@ -1,0 +1,2315 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jardín Botánico Cobach 01 - La Paz, BCS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --primary-dark: #1B5E20;
+            --primary-light: #4CAF50;
+            --secondary: #8BC34A;
+            --accent: #FFC107;
+            --accent-dark: #FFA000;
+            --light: #F8F9FA;
+            --light-green: #F1F8E9;
+            --text: #212121;
+            --text-light: #757575;
+            --white: #FFFFFF;
+            --sand: #D2B48C;
+            --path: #8B4513;
+            --sky: #87CEEB;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --box-shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        /* Header */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .main-header.scrolled {
+            padding: 1rem 5%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(5px);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .logo img {
+            height: 40px;
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .logo-text span {
+            color: var(--accent-dark);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+        }
+        
+        .start-tour-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: var(--text);
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        
+        
+        /* About Section */
+        .about-section {
+            padding: 6rem 5%;
+            background-color: var(--white);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .about-image:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--box-shadow-hover);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+        
+        /* Plants Section */
+        .plants-section {
+            padding: 6rem 5%;
+            background-color: var(--light-green);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plants-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%238BC34A" fill-opacity="0.05" d="M30,10L50,30L70,10L90,30L70,50L90,70L70,90L50,70L30,90L10,70L30,50L10,30L30,10Z"/></svg>');
+            background-size: 200px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .plants-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .plants-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+        
+        .plant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .plant-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .plant-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .plant-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--box-shadow-hover);
+        }
+        
+        .plant-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .plant-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .plant-card:hover .plant-image img {
+            transform: scale(1.1);
+        }
+        
+        .plant-info {
+            padding: 1.8rem;
+        }
+        
+        .plant-info h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.5rem;
+        }
+        
+        .plant-info p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        
+        .read-more:hover {
+            background-color: var(--primary);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+        }
+        
+        .read-more i {
+            transition: transform 0.3s ease;
+        }
+        
+        .read-more:hover i {
+            transform: translateX(3px);
+        }
+        
+        /* Visit Section */
+        .visit-section {
+            padding: 6rem 5%;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+        }
+        
+        .visit-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .visit-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .visit-text {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .visit-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .info-item {
+            margin-bottom: 1rem;
+        }
+        
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .info-item i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .visit-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--accent);
+            color: var(--text);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .visit-btn:hover {
+            background: var(--accent-dark);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal.show {
+            opacity: 1;
+        }
+        
+        .modal-content {
+            background-color: white;
+            max-width: 900px;
+            margin: 2rem auto;
+            border-radius: 15px;
+            overflow: hidden;
+            transform: translateY(-50px);
+            transition: transform 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .modal-header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .modal-header h2 {
+            font-size: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .scientific-name {
+            font-style: italic;
+            font-weight: 400;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            display: block;
+            margin-top: 5px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 1;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .close-modal:hover {
+            transform: rotate(90deg);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .modal-body {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .modal-image::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.3) 0%, transparent 30%);
+        }
+        
+        .description-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .language-tabs {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+            gap: 10px;
+        }
+        
+        .tab-btn {
+            padding: 0.7rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-light);
+            position: relative;
+            border-radius: 5px 5px 0 0;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+            background: rgba(139, 195, 74, 0.1);
+        }
+        
+        .tab-btn.active::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .description {
+            margin-bottom: 1.5rem;
+        }
+        
+        .description h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .description p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        
+        .plant-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .fact-card {
+            background: rgba(139, 195, 74, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .fact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fact-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .fact-card h4 i {
+            color: var(--accent);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 4rem 5% 2rem;
+            position: relative;
+            clip-path: polygon(0 20px, 100% 0, 100% 100%, 0 100%);
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo img {
+            height: 40px;
+        }
+        
+        .footer-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+        
+        .footer-logo-text span {
+            color: var(--accent);
+        }
+        
+        .footer-about p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+        
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-links h3::after, .footer-contact h3::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-item i {
+            color: var(--accent);
+            margin-top: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.15);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            color: var(--text);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Animaciones */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .modal-body {
+                flex-direction: column;
+            }
+            
+            .modal-image {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: transform 0.4s ease;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .hero-description {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .plant-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .modal-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .scientific-name {
+                font-size: 0.9rem;
+            }
+            
+            .modal-body {
+                padding: 1.5rem;
+            }
+            
+            .tab-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .start-tour-btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+            
+            .floating-plants {
+                width: 60px;
+                height: 60px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .plant-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .close-modal {
+                position: absolute;
+                top: 15px;
+                right: 15px;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #74c48c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #74c48c;
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="logo">
+            <img src="./images.png" alt="Logo Jardín Botánico">
+            <div class="logo-text">Jardín <span>Botánico</span></div>
+        </div>
+        <nav class="nav-links">
+            <a href="#home">Inicio</a>
+            <a href="#about">Sobre Nosotros</a>
+            <a href="#plants">Plantas</a>
+            <a href="#visit">Visítanos</a>
+            <a href="#contact">Contacto</a>
+        </nav>
+        <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Jardín Botánico Cobach 01</h1>
+            <h2 class="hero-subtitle">Flora del Desierto de Baja California Sur</h2>
+            <p class="hero-description">
+                En el corazón de La Paz, el Cobach 01 se armó un rincón increíble para conectar con lo nuestro. Es mucho más que un jardín; es un espacio vivo donde puedes aprender sobre las plantas nativas de Baja California Sur mientras descansas entre clases. Una forma súper auténtica 
+            de que la naturaleza y la escuela se unan para enseñarnos a cuidar el desierto que nos rodea.
+            </p>
+            <button class="start-tour-btn" id="start-tour-btn">
+                <i class="fas fa-leaf"></i> Iniciar Recorrido
+            </button>
+        </div>
+        
+
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <h2 class="section-title"> Nuestro Jardín</h2>
+        <div class="about-content">
+            <div class="about-image">
+                <video src= "1000026022.mp4" controls></video>
+            </div>
+            <div class="about-text">
+                <h3>Jardín Botánico</h3>
+                <p id="parrafo-a-leer">¡El desierto cobra vida en el Cobach 01! Nuestro Jardín Botánico es un espacio único donde puedes conocer de cerca más de 150 especies nativas y endémicas de nuestro estado. Es el lugar perfecto para aprender sobre la naturaleza sudcaliforniana fuera del salón de clases.</p>
+                <p>En el Plantel 01, alumnos y expertos nos unimos para proteger lo nuestro. Con talleres y visitas guiadas, nuestro Jardín Botánico busca que todos le agarremos amor a la flora de BCS. ¡Es un proyecto hecho por y para la conservación de nuestra biodiversidad local!</p>
+                <p>¿Sabías que tenemos un aula que respira? El Jardín Botánico del Cobach 01 es nuestro laboratorio natural en La Paz. Con más de 150 especies del desierto, aquí aprendemos a cuidar el medio ambiente mientras descubrimos la belleza de las plantas que solo crecen en nuestra región.</p>
+            </div>
+           
+        </div>
+        <button id="btn-escuchar" style="margin-left: 700px;">Escuchar párrafo</button>
+
+        <script>
+            const btnEscuchar = document.getElementById('btn-escuchar');
+            
+            // Capturamos el párrafo por su ID
+            const parrafo = document.getElementById('parrafo-a-leer');
+        
+            if ('speechSynthesis' in window) {
+                
+                btnEscuchar.addEventListener('click', () => {
+                    // Cancelar cualquier reproducción previa activa
+                    window.speechSynthesis.cancel();
+        
+                    // Extraemos el texto limpio del párrafo usando textContent
+                    const textoLimpio = parrafo.textContent.trim();
+        
+                    if (textoLimpio) {
+                        const utterance = new SpeechSynthesisUtterance(textoLimpio);
+                        utterance.lang = 'es-ES'; // Idioma configurado en español
+                        
+                        // Reproducir
+                        window.speechSynthesis.speak(utterance);
+                    }
+                });
+        
+            } else {
+                alert("Tu navegador no soporta la reproducción de voz.");
+            }
+        </script>
+    </section>
+
+    <!-- Plants Section -->
+    <section class="plants-section" id="plants">
+        <div class="plants-container">
+            <h2 class="section-title">Nuestras Plantas</h2>
+            <p id="parrafo-a-leer1" class="plants-subtitle">
+                Cada planta en el Cobach 01 tiene una historia que contar. Desde las que tienen propiedades medicinales hasta las que sirven de refugio para nuestra fauna local, estas más de 150 especies son el corazón de Baja California Sur. ¡Ven a conocer la biodiversidad que nos hace únicos!
+            </p>
+            <center>
+            <button id="btn-escuchar1">Escuchar párrafo</button>
+        </center>
+            <script>
+                const btnEscuchar1 = document.getElementById('btn-escuchar1');
+                
+                // Capturamos el párrafo por su ID
+                const parrafo1 = document.getElementById('parrafo-a-leer1');
+            
+                if ('speechSynthesis' in window) {
+                    
+                    btnEscuchar1.addEventListener('click', () => {
+                        // Cancelar cualquier reproducción previa activa
+                        window.speechSynthesis.cancel();
+            
+                        // Extraemos el texto limpio del párrafo usando textContent
+                        const textoLimpio1 = parrafo1.textContent.trim();
+            
+                        if (textoLimpio1) {
+                            const utterance1 = new SpeechSynthesisUtterance(textoLimpio1);
+                            utterance1.lang = 'es-ES'; // Idioma configurado en español
+                            
+                            // Reproducir
+                            window.speechSynthesis.speak(utterance1);
+                        }
+                    });
+            
+                } else {
+                    alert("Tu navegador no soporta la reproducción de voz.");
+                }
+            </script>
+        </div>
+    </section>
+
+            
+            <div class="plant-grid">
+                <!-- Cardón -->
+                <div class="plant-card" data-plant="cardon">
+                    <div class="plant-image">
+                        <img src="./1898bb62-5201-4169-bfc8-3ea3bc43dfc9.jpg" alt="Cardón">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Jojoba</h3>
+                        <p>Arbusto desértico longevo</p>
+                        <button class="read-more">
+                            Ver detalles <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Viznaga -->
+                <div class="plant-card" data-plant="viznaga">
+                    <div class="plant-image">
+                        <img src="217a3433-11b9-423f-9074-757a61aa53f0.jpg" alt="Viznaga">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Cardón</h3>
+                        <p>Catácea mas grande del mundo</p>
+                        <button class="read-more">
+                            Ver detalles <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Nopal -->
+                <div class="plant-card" data-plant="nopal">
+                    <div class="plant-image">
+                        <img src="./1000026020.jpg" alt="Nopal">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Huizache</h3>
+                        <p>Árbol espinoso y resistente, nativo de zonas áridas.</p>
+                        <button class="read-more">
+                            Ver detalles <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Pitahaya Dulce -->
+                <div class="plant-card" data-plant="pitahaya">
+                    <div class="plant-image">
+                        <img src="./1000026119 (1).jpg" alt="Pitahaya Dulce">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Nopal</h3>
+                        <p>Planta cactácea perenne originaria de México</p>
+                        <button class="read-more">
+                            Ver detalles <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mezquite -->
+                <div class="plant-card" data-plant="mezquite">
+                    <div class="plant-image">
+                        <img src="./1000026025.jpg" alt="Mezquite">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Pitaya Dulce</h3>
+                        <p>Fruta exótica originaria del desierto de Sonora</p>
+                        <button class="read-more">
+                            Ver detalles <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Palo Brea -->
+                <div class="plant-card" data-plant="yucca">
+                    <div class="plant-image">
+                        <img src="./1000026118.jpg" alt="Yuca">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Palo Brea</h3>
+                        <p>Árbol o arbusto pequeño, nativo de zonas áridas de América</p>
+                        <button class="read-more">
+                            Ver detalles <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Copal Blanco -->
+                <div class="plant-card" data-plant="copal">
+                    <div class="plant-image">
+                        <img src="./1000026122.jpg" alt="Copal Blanco">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Garambullo</h3>
+                        <p>Cactus columnal endémico de México</p>
+                        <button class="read-more">
+                            Ver detalles <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Choya -->
+                <div class="plant-card" data-plant="choya">
+                    <div class="plant-image">
+                        <img src="./1000026127.jpg" alt="Choya">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Torote Rojo</h3>
+                        <p>Árbol suculento nativo del desierto sonorense</p>
+                        <button class="read-more">
+                            Ver detalles <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit Section -->
+    <section class="visit-section" id="visit">
+        <div class="visit-container">
+            <h2 class="visit-title">Visita Nuestro Jardín</h2>
+            <p class="visit-text">
+                El Jardín Botánico Cobach 01 está abierto al público y ofrece visitas guiadas, talleres educativos y eventos especiales durante todo el año. ¡Ven y descubre la belleza del desierto!
+            </p>
+            
+            <div class="visit-info">
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i> Colegio de Bachilleres Plantel 01, La Paz, BCS
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i> Lunes a Viernes: 8:00 AM - 4:00 PM
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i> (612) 123-4567
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i> jardinbotanico@cobach01.edu.mx
+                </div>
+            </div>
+            
+            <a href="#" class="visit-btn">
+                <i class="fas fa-calendar-alt"></i> Agenda tu Visita
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <img src="./images.png" alt="Logo Jardín Botánico">
+                    <div class="footer-logo-text">Jardín <span>Botánico</span></div>
+                </div>
+                <p>El Jardín Botánico del Cobach 01 es un proyecto educativo que busca preservar y dar a conocer la rica flora del desierto de Baja California Sur.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#about">Sobre Nosotros</a></li>
+                    <li><a href="#plants">Nuestras Plantas</a></li>
+                    <li><a href="#visit">Visítanos</a></li>
+                    <li><a href="#">Programas Educativos</a></li>
+                    <li><a href="#">Eventos</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contacto</h3>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Colegio de Bachilleres Plantel 01, La Paz, Baja California Sur, México</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>(612) 123-4567</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>jardinbotanico@cobach01.edu.mx</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Jardín Botánico Cobach 01 - La Paz, BCS. Todos los derechos reservados.</p>
+            <p>Desarrollado por Oscar Guillermo Chavez Cobian y Dulce Isabel Dominguez Leon. Estudiantes del Cobach 01</p>
+        </div>
+    </footer>
+    
+    <!-- Modals for each plant -->
+    <!-- Cardón Modal -->
+    <div id="cardon-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Jojoba<span class="scientific-name">(Simmondsia chinensis)</span></h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img src="1898bb62-5201-4169-bfc8-3ea3bc43dfc9.jpg" alt="Cardón">
+                </div>
+                
+                <div class="description-container">
+                    <div class="language-tabs">
+                        <button class="tab-btn active" data-tab="es-cardon">Español</button>
+                        <button class="tab-btn" data-tab="en-cardon">English</button>
+                    </div>
+                    
+                    <div id="es-cardon" class="tab-content active">
+                        <div class="description">
+                            <h3>Avellano Silvestre</h3>
+                            <p>El ábol de jojoba es un arbusto perenne y resistente, originario de los desiertos de Sonora y 
+                                Baja California. Es ampliamente conocido por las propiedades de sus semillas, de las cuales se
+                                 extrae una cera líquida (comúnmente llamada aceite) muy valorada en cosmética</p>
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-ruler-vertical"></i> Crecimiento</h4>
+                                    <p>Lento crecimiento y larga vida puede llegar a vivir hasta 100 o 200 años.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-map-marker-alt"></i> Habitat</h4>
+                                    <p> Crece de manera silvestre en el noroeste de México incluyendo gran parte de Baja California Sur, Baja California, y Sonora.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-calendar-alt"></i> Floración</h4>
+                                    <p>Flores masculinas de color amarillo y las flores femeninas son de color verde pálido</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-water"></i> Adaptaciones</h4>
+                                    <p>Ha desarrollado fascinantes adaptaciones fisiológicas y morfológicas  para sobrevivir en condiciones de sequía extrema, calor y suelos salinos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="en-cardon" class="tab-content">
+                        <div class="description">
+                            <h3>Wild Hazel</h3>
+                            <p>The jojoba tree is a hardy, evergreen shrub native to the deserts of Sonora and Baja California.
+                                 It is widely known for the properties of its seeds, from which a liquid wax (commonly called oil) highly valued in
+                                  cosmetics is extracted.</p>
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-ruler-vertical"></i> Growth</h4>
+                                    <p>Slow growth and long lifespan; it can live up to 100 or 200 years</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-map-marker-alt"></i> Size</h4>
+                                    <p>It reaches a height of 1 to 3 meters and a similar diameter</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-calendar-alt"></i> Bloom</h4>
+                                    <p>Male flowers are yellow and female flowers are pale green</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-water"></i> Adaptations</h4>
+                                    <p>It contains seeds with a substance that blocks appetite</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Viznaga Modal -->
+    <div id="viznaga-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cardón <span class="scientific-name">(Pachycereus pringlei)</span></h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img src="WhatsApp Image 2025-05-19 at 6.12.51 PM.jpeg" alt="Viznaga">
+                </div>
+                
+                <div class="description-container">
+                    <div class="language-tabs">
+                        <button class="tab-btn active" data-tab="es-viznaga">Español</button>
+                        <button class="tab-btn" data-tab="en-viznaga">English</button>
+                    </div>
+                    
+                    <div id="es-viznaga" class="tab-content active">
+                        <div class="description">
+                            <h3>El Cactus Gigante</h3>
+                            <p>El cardón es el cactus más grande del mundo, endémico de la península de Baja California. 
+                                Puede alcanzar alturas de hasta 20 metros y vivir más de 300 años. Sus impresionantes brazos 
+                                verticales son un símbolo icónico del paisaje desértico.</p>
+                        
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-sun"></i> Crecimiento</h4>
+                                    <p>Avanza a un ritmo promedio de tan solo 1 a 5 centímetros por año. </p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-arrows-alt-v"></i> Dimensiones</h4>
+                                    <p>Alcanza una altura de hasta 19 metros en su fase adulta.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-spa"></i> Floración</h4>
+                                    <p>Poseen flores grandes, acampanadas, de color blanco o blanco-amarillento con tenues líneas rosadas.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-shield-alt"></i> Defensas</h4>
+                                    <p>Poseen espinas densas (de hasta 5cm de largo) que recubren los tallos jóvenes y evitan
+                                         que los herbívoros los devoren.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="en-viznaga" class="tab-content">
+                        <div class="description">
+                            <h3>The Golden Barrel</h3>
+                            <p>Viznagas are globular or cylindrical cacti known for their impressive colorful spines. They are slow-growing plants that can live more than 100 years in their natural habitat.</p>
+                            <p>These cacti have a distinctive barrel shape that gives them their common name. During spring, they produce beautiful crown-shaped flowers at the top of the plant, which later give way to edible fruits.</p>
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-sun"></i> Growth</h4>
+                                    <p>It advances at an average rate of only 1 to 5 centimeters per year.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-arrows-alt-v"></i> Dimensions</h4>
+                                    <p>It reaches a height of up to 19 meters in its adult phase.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-spa"></i> Flowering</h4>
+                                    <p>They have large, bell-shaped flowers, white or yellowish-white with faint pink lines.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-shield-alt"></i> Defenses</h4>
+                                    <p>They have dense thorns (up to 5cm long) that cover the young stems and prevent herbivores from devouring them.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Nopal Modal -->
+    <div id="nopal-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Huizache <span class="scientific-name">(Vachellia farnesiana.)</span></h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img src="./1000026020.jpg" alt="Nopal">
+                </div>
+                
+                <div class="description-container">
+                    <div class="language-tabs">
+                        <button class="tab-btn active" data-tab="es-nopal">Español</button>
+                        <button class="tab-btn" data-tab="en-nopal">English</button>
+                    </div>
+                    
+                    <div id="es-nopal" class="tab-content active">
+                        <div class="description">
+                            <h3>Vinorama</h3>
+                            <p>El huizache es un árbol o arbusto espinoso y perennifolio nativo de América, muy resistente a la sequía y a suelos pobres.
+                                 Alcanza entre 3 y 10 metros de altura y es reconocido por sus características flores amarillas en forma de pompón y
+                                  su gran valor ecológico.</p>
+                            
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-utensils"></i> Usos culinarios</h4>
+                                    <p>Las vainas jóvenes y tiernas (ricas en fibra y proteína) se consumen hervidas, asadas o en caldillos. Al madurar, las semillas se secan y muelen para obtener harina de huizache, utilizada tradicionalmente en panadería.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-clinic-medical"></i> Propiedades</h4>
+                                    <p>Es altamente valorado por sus propiedades medicinales para aliviar malestares estomacales y respiratorios, su uso artesanal en la elaboración de tintes o perfumes, y su gran capacidad para restaurar suelos degradados.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-seedling"></i> Cultivo</h4>
+                                    <p>Se propaga principalmente por semilla (con tratamiento en agua caliente), crece en suelos pobres, áridos y pedregososy requiere poca agua y tolera sequías extremas una vez establecido.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-history"></i> Historia</h4>
+                                    <p>Su nombre proviene del náhuatl huixachin, que significa planta con abundantes espinas. Ha sido clave en la medicina tradicional, la ecología y la industria a lo largo de los siglos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="en-nopal" class="tab-content">
+                        <div class="description">
+                            <h3>The Edible Cactus</h3>
+                            <p>The huizache is a thorny, evergreen tree or shrub native to the Americas, highly resistant to drought
+                                 and poor soils. It reaches between 3 and 10 meters in height and is recognized for its distinctive pom-pom-shaped yellow flowers and its great ecological value.</p>
+                        
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-utensils"></i> Culinary uses</h4>
+                                    <p>The young, tender pods (rich in fiber and protein) are eaten boiled, roasted, or in broths. When mature, the seeds are dried and ground to obtain huizache flour, traditionally used in baking.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-clinic-medical"></i> Properties</h4>
+                                    <p>It is highly valued for its medicinal properties in relieving stomach and respiratory ailments, its artisanal use in the production of dyes or perfumes, and its great capacity to restore degraded soils.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-seedling"></i> Cultivation</h4>
+                                    <p>It is propagated mainly by seed (with hot water treatment), grows in poor, arid and stony soils, requires little water and tolerates extreme droughts once established.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-history"></i> History</h4>
+                                    <p>Its name comes from the Nahuatl word huixachin, which means plant with abundant thorns. It has been key in traditional medicine, ecology, and industry throughout the centuries.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pitahaya Modal -->
+    <div id="pitahaya-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nopal<span class="scientific-name">(Opuntia ficus-indica)</span></h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img src="64dfc147-aa88-4e02-a486-56f45a81b579.jpg" alt="Pitahaya Dulce">
+                </div>
+                
+                <div class="description-container">
+                    <div class="language-tabs">
+                        <button class="tab-btn active" data-tab="es-pitahaya">Español</button>
+                        <button class="tab-btn" data-tab="en-pitahaya">English</button>
+                    </div>
+                    
+                    <div id="es-pitahaya" class="tab-content active">
+                        <div class="description">
+                            <h3>El Cactus Comestible</h3>
+                            <p>El nopal es un cactus originario del continente americano, con su mayor diversidad en México. Es un alimento básico en la gastronomía mexicana y un superalimento valorado por su riqueza en fibra, vitaminas y minerales.</p>
+                            
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-moon"></i> Floración</h4>
+                                    <p>Sus flores nacen en los bordes de las pencas, formando una corona de pétalos coloridos (amarillos, rosas, rojos o naranjas).</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-apple-alt"></i> Fruto</h4>
+                                    <p>El fruto del nopal se conoce principalmente como tuna. Es un superalimento dulce y refrescante, rico en agua, fibra, vitamina C y antioxidantes.
+
+                                    </p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-heartbeat"></i> Beneficios</h4>
+                                    <p>Destaca por controlar los niveles de azúcar en la sangre, reducir el colesterol malo , mejorar la digestión y el tránsito intestinal gracias a sus mucílagos (la famosa baba), y favorecer la pérdida de peso al generar saciedad.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-industry"></i> Cultivo</h4>
+                                    <p>Requiere suelos bien drenados y climas cálidos a templados. La siembra se realiza plantando pencas maduras directamente en el suelo.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="en-pitahaya" class="tab-content">
+                        <div class="description">
+                            <h3> The Edible Cactus</h3>
+                            <p>The prickly pear cactus is native to the Americas, with its greatest diversity found in Mexico. It is a staple food in Mexican cuisine and a superfood valued for its high fiber, vitamin, and mineral content.</p>
+                            
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-moon"></i> Flowering</h4>
+                                    <p>Its flowers grow on the edges of the pads, forming a crown of colorful petals (yellow, pink, red, or orange).</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-apple-alt"></i> Fruit</h4>
+                                    <p>The fruit of the nopal is primarily known as tuna. It is a sweet and refreshing superfood, rich in water, fiber, vitamin C, and antioxidants.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-heartbeat"></i> Benefits</h4>
+                                    <p>It stands out for controlling blood sugar levels, reducing bad cholesterol, improving digestion and intestinal transit thanks to its mucilage (the famous slime), and promoting weight loss by generating satiety.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-industry"></i> Cultivation</h4>
+                                    <p>It requires well-drained soil and warm to temperate climates. Planting is done by planting mature pads directly in the ground.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mezquite Modal -->
+    <div id="mezquite-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pitaya Dulce <span class="scientific-name">(Stenocereus thurberi.)</span></h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img src="8d905d65-46a2-4f76-96ae-9c691eae6c45.jpg" alt="Mezquite">
+                </div>
+                
+                <div class="description-container">
+                    <div class="language-tabs">
+                        <button class="tab-btn active" data-tab="es-mezquite">Español</button>
+                        <button class="tab-btn" data-tab="en-mezquite">English</button>
+                    </div>
+                    
+                    <div id="es-mezquite" class="tab-content active">
+                        <div class="description">
+                            <h3>Pitaya Dulce</h3>
+                            <p>Las pitayas son cactus de rápido crecimiento, perennes, terrestres, epífitos y trepadores. Tienen tallos triangulares (de 3 lados, a veces de 4 o 5 lados), verdes, carnosos, articulados y con muchas ramificaciones.</p>
+                            <p>La pitaya dulce es un fruto silvestre endémico del Desierto de Sonora y zonas áridas del noroeste de México.</p>
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-tree"></i> Características</h4>
+                                    <p>Crece de forma columnar adoptando la forma de un árbol pequeño o arbusto muy ramificado. Sus tallos (brazos) crecen desde la base.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-bread-slice"></i> Usos alimenticios</h4>
+                                    <p>La pitaya dulce (o fruta del dragón) es un superalimento versátil que se consume principalmente fresco, pero también se utiliza en repostería, bebidas y cosmética.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-fire"></i> Resistencia</h4>
+                                    <p>Destaca por su alta resistencia al calor extremo y a la sequía prolongada, siendo capaz de sobrevivir en zonas de clima muy árido y cálido.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-leaf"></i> Ecología</h4>
+                                    <p>Tiene un rol fundamental como fuente de alimento para la fauna silvestre en ecosistemas desérticos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="en-mezquite" class="tab-content">
+                        <div class="description">
+                            <h3>Pitaya Dulce</h3>
+                            <p>Pitayas are fast-growing, perennial cacti that can be terrestrial, epiphytic, and climbing. They have triangular (3-sided, sometimes 4 or 5-sided), green, fleshy, jointed stems with many branches.</p>
+                            <p>The sweet pitaya is a wild fruit endemic to the Sonoran Desert and arid zones of northwestern Mexico.</p>
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-tree"></i> Characteristics</h4>
+                                    <p>It grows in a columnar fashion, taking the form of a small tree or highly branched shrub. Its stems (branches) grow from the base.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-bread-slice"></i> Food uses</h4>
+                                    <p>The sweet pitaya (or dragon fruit) is a versatile superfood that is mainly eaten fresh, but is also used in baking, drinks and cosmetics.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-fire"></i> Resistance</h4>
+                                    <p>It stands out for its high resistance to extreme heat and prolonged drought, being able to survive in areas with very arid and hot climates</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-leaf"></i> Ecology</h4>
+                                    <p>It plays a fundamental role as a food source for wildlife in desert ecosystems.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Yuca Modal -->
+    <div id="yucca-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Palo Brea <span class="scientific-name">(Parkinsonia praecox.)</span></h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img src="images.jfif" alt="Yuca">
+                </div>
+                
+                <div class="description-container">
+                    <div class="language-tabs">
+                        <button class="tab-btn active" data-tab="es-yucca">Español</button>
+                        <button class="tab-btn" data-tab="en-yucca">English</button>
+                    </div>
+                    
+                    <div id="es-yucca" class="tab-content active">
+                        <div class="description">
+                            <h3>Palo Brea</h3>
+                            <p>El palo brea es un árbol o arbusto nativo de las zonas áridas de América, presente en el norte de México y Sudamérica.</p>
+                            <p>Se distingue por su corteza y ramas completamente verdes, su intensa floración amarilla y su gran resistencia a la sequía.</p>
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-bug"></i> Simbiosis</h4>
+                                    <p>Sus raíces se asocian con bacterias fijadoras (como los rizobios), que transforman el nitrógeno del aire en nutrientes biodisponibles.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-utensils"></i> Gastronomía</h4>
+                                    <p>Flores de color amarillo brillante, se consumen frescas en ensaladas para dar un toque de color y sabor sutil. También se utilizan como ingrediente en infusiones.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-snowflake"></i> Resistencia</h4>
+                                    <p>Famoso por su extraordinaria resistencia a climas extremos. Sobrevive a sequías prolongadas, suelos pobres o salinos y temperaturas de hasta (-10°C).</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-industry"></i> Aplicaciones</h4>
+                                    <p>Su resina (goma brea) se utiliza como espesante, emulsionante y estabilizante, siendo un sustituto directo y sustentable de la goma arábiga.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="en-yucca" class="tab-content">
+                        <div class="description">
+                            <h3>Sword-leaf Plant</h3>
+                            <p>The palo brea is a tree or shrub native to the arid zones of America, present in northern Mexico and South America.</p>
+                            <p>It is distinguished by its completely green bark and branches, its intense yellow flowering, and its great resistance to drought.</p>
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-bug"></i> Symbiosis</h4>
+                                    <p>Their roots associate with nitrogen-fixing bacteria (such as rhizobia), which transform nitrogen from the air into bioavailable nutrients.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-utensils"></i> Gastronomy</h4>
+                                    <p>Bright yellow flowers, eaten fresh in salads to add a touch of color and subtle flavor. They are also used as an ingredient in infusions.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-snowflake"></i> Resistance</h4>
+                                    <p>Famous for its extraordinary resistance to extreme climates. It survives prolonged droughts, poor or saline soils, and temperatures as low as -10°C.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-industry"></i> Applications</h4>
+                                    <p>Its resin (gum brea) is used as a thickener, emulsifier and stabilizer, being a direct and sustainable substitute for gum arabic.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Copal Modal -->
+    <div id="copal-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Garambullo <span class="scientific-name">(Myrtillocactus geometrizans.)</span></h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img src="e63cd8e9-c689-48b7-be53-f822fd28923c.jpg" alt="Copal Blanco">
+                </div>
+                
+                <div class="description-container">
+                    <div class="language-tabs">
+                        <button class="tab-btn active" data-tab="es-copal">Español</button>
+                        <button class="tab-btn" data-tab="en-copal">English</button>
+                    </div>
+                    
+                    <div id="es-copal" class="tab-content active">
+                        <div class="description">
+                            <h3>Garambullo</h3>
+                            <p>El garambullo es un cacto arborescente endémico de México, muy famoso tanto por su imponente silueta en el paisaje semidesértico como por su delicioso fruto.</p>
+                            
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-fire"></i> Frutos</h4>
+                                    <p>Parecido a un arándano o mora azul en tamaño y color morado oscuro, destaca por su alto nivel de antioxidantes (superior al de los arándanos), su dulzor y su disponibilidad durante el verano.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-history"></i> Tradición</h4>
+                                    <p>Su fruto y flor son elementos fundamentales en la herencia gastronómica y biocultural de las comunidades rurales del semidesierto mexicano.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-clinic-medical"></i> Medicina</h4>
+                                    <p>En la medicina tradicional y científica, destaca por ser un potente antioxidante rico en vitamina C y polifenoles.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-tree"></i> Ecología</h4>
+                                    <p>Es una especie clave del semidesierto que frena la erosión, sirve como cerco vivo, es una fuente de alimento para polinizadores y aves, y destaca por su alta resistencia a la sequía y rusticidad.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="en-copal" class="tab-content">
+                        <div class="description">
+                            <h3>Garambullo</h3>
+                            <p>The garambullo is a tree-like cactus endemic to Mexico, very famous both for its imposing silhouette in the semi-desert landscape and for its delicious fruit.</p>
+                        
+                            
+
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-fire"></i> Fruits</h4>
+                                    <p>Similar in size and dark purple to a blueberry or cranberry, it stands out for its high level of antioxidants (higher than that of blueberries), its sweetness, and its availability during the summer.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-history"></i> Tradition</h4>
+                                    <p>Its fruit and flower are fundamental elements in the gastronomic and biocultural heritage of the rural communities of the Mexican semi-desert.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-clinic-medical"></i> Medicine</h4>
+                                    <p>In traditional and scientific medicine, it stands out for being a powerful antioxidant rich in vitamin C and polyphenols.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-tree"></i> Ecology</h4>
+                                    <p>It is a keystone species of the semi-desert that slows erosion, serves as a living fence, is a food source for pollinators and birds, and stands out for its high resistance to drought and hardiness.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Choya Modal -->
+    <div id="choya-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Torote Rojo <span class="scientific-name">(Bursera microphylla.)</span></h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img src="descarga.jfif" alt="Choya">
+                </div>
+                
+                <div class="description-container">
+                    <div class="language-tabs">
+                        <button class="tab-btn active" data-tab="es-choya">Español</button>
+                        <button class="tab-btn" data-tab="en-choya">English</button>
+                    </div>
+                    
+                    <div id="es-choya" class="tab-content active">
+                        <div class="description">
+                            <h3>Torote Rojo</h3>
+                            <p>Es un árbol o arbusto suculento endémico del Desierto Sonorense. Es nativo del noroeste de México, 
+                                con amplia presencia en la península de Baja California.</p>
+                            
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> Propiedades</h4>
+                                    <p>Su corteza y resina poseen compuestos químicos con propiedades antioxidantes, bactericidas y antifúngicas.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-seedling"></i> Reproducción</h4>
+                                    <p>Se reproduce principalmente mediante semillas y esquejes. Por su naturaleza de árbol suculento,
+                                         la reproducción asexual (esquejes o estacas) es la más rápida para formar raíces.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-spa"></i> Floración</h4>
+                                    <p>Flores con pétalos triangulares de coloración crema, blanco o verde-amarillo pálido y son muy pequeñas (de 1 a 2 mm).</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-home"></i> Hábitat</h4>
+                                    <p>Prospera de forma nativa en planicies, laderas, faldas de cerros y márgenes de arroyos con suelos pedregosos y bien drenados.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="en-choya" class="tab-content">
+                        <div class="description">
+                            <h3>Torote Rojo</h3>
+                            <p>It is a succulent tree or shrub endemic to the Sonoran Desert. It is native to northwestern Mexico,
+                                with a widespread presence on the Baja California peninsula.</p>
+                           
+                            
+                            <div class="plant-facts">
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> Properties</h4>
+                                    <p>Its bark and resin possess chemical compounds with antioxidant, bactericidal, and antifungal properties.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-seedling"></i> Reproduction</h4>
+                                    <p>It reproduces mainly through seeds and cuttings. Due to its nature as a succulent tree, asexual reproduction (cuttings or stakes) is the fastest way to form roots.</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-spa"></i> Flowering</h4>
+                                    <p>Flowers with triangular petals of cream, white or pale green-yellow color and are very small (1 to 2 mm).</p>
+                                </div>
+                                <div class="fact-card">
+                                    <h4><i class="fas fa-home"></i> Habitat</h4>
+                                    <p>It thrives natively on plains, hillsides, foothills and stream banks with stony and well-drained soils.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced plant data with more details
+        const plantData = {
+            cardon: {
+                name: "Jojoba",
+                sciName: "Simmondsia chinensis",
+                esDesc: {
+                    title: "Avellano Silvestre",
+                    content: `<p>El ábol de Jojoba es un arbusto perenne y resistente, originario de los desiertos de Sonora y 
+                                Baja California. Es ampliamente conocido por las propiedades de sus semillas, de las cuales se
+                                 extrae una cera líquida (comúnmente llamada aceite) muy valorada en cosmética.</p>`,
+                    facts: [
+                        {icon: "fas fa-ruler-vertical", title: "Crecimiento", content: "Lento crecimiento y larga vida puede llegar a vivir hasta 100 o 200 años."},
+                        {icon: "fas fa-map-marker-alt", title: "Habitat", content: " Crece de manera silvestre en el noroeste de México —incluyendo gran parte de Baja California Sur (muy cerca de ti), Baja California, y Sonora."},
+                        {icon: "fas fa-calendar-alt", title: "Floración", content: "Flores masculinas de color amarillo y las flores femeninas de un color verde pálido."},
+                        {icon: "fas fa-water", title: "Defensas", content: "Posee semillas con una sustancia que bloquea el apetito."}
+                    ]
+                },
+                enDesc: {
+                    title: "Wild Hazel",
+                    content: `<p>The jojoba tree is a hardy, evergreen shrub native to the deserts of Sonora and Baja California. It is widely known for the properties of its seeds, from which a liquid wax (commonly called oil) highly valued in cosmetics is extracted.</p>
+                    <p>These majestic cacti grow very slowly, about 1 cm per year during their first 10-15 years of life. Their root system is extensive but shallow, allowing them to quickly absorb water from scarce rains.</p>`,
+                    facts: [
+                        {icon: "fas fa-ruler-vertical", title: "Growth", content: "Up to 20 m tall and 1 m in diameter. Can weigh more than 10 tons."},
+                        {icon: "fas fa-map-marker-alt", title: "Habitat", content: "It grows wild in northwestern Mexico, including much of Baja California Sur, Baja California, and Sonora."},
+                        {icon: "fas fa-calendar-alt", title: "Bloom", content: "Male flowers are yellow and female flowers are pale green."},
+                        {icon: "fas fa-water", title: "Defenses", content: "It contains seeds with a substance that blocks appetite."}
+                    ]
+                },
+                img: "1898bb62-5201-4169-bfc8-3ea3bc43dfc9.jpg"
+            },
+            viznaga: {
+                name: "Cardón",
+                sciName: "Pachycereus pringlei.",
+                esDesc: {
+                    title: "El Cactus Gigante ",
+                    content: `<p>El cardón es el cactus más grande del mundo, endémico de la península de Baja California. 
+                                Puede alcanzar alturas de hasta 20 metros y vivir más de 300 años. Sus impresionantes brazos 
+                                verticales son un símbolo icónico del paisaje desértico.</p>`,
+                    facts: [
+                        {icon: "fas fa-sun", title: "Crecimiento", content: "Avanza a un ritmo promedio de tan solo 1 a 5 centímetros por año."},
+                        {icon: "fas fa-arrows-alt-v", title: "Dimensiones", content: "Alcanza una altura de hasta 19 metros en su fase adulta."},
+                        {icon: "fas fa-spa", title: "Floración", content: "Poseen flores grandes, acampanadas, de color blanco o blanco-amarillento con tenues líneas rosadas."},
+                        {icon: "fas fa-shield-alt", title: "Defensas", content: "Poseen espinas densas (de hasta 5 cm de largo) que recubren los tallos jónes y evitan que los herbívoros los devoren."}
+                    ]
+                },
+                enDesc: {
+                    title: "The Giant Cactus",
+                    content: `<p>The cardon is the world's largest cactus, endemic to the Baja California peninsula.
+                    It can reach heights of up to 20 meters and live for more than 300 years. Its impressive vertical arms are an iconic symbol of the desert landscape.</p>`,
+                    facts: [
+                        {icon: "fas fa-sun", title: "Growth", content: "It advances at an average rate of only 1 to 5 centimeters per year."},
+                        {icon: "fas fa-arrows-alt-v", title: "Dimensions", content: "It reaches a height of up to 19 meters in its adult phase."},
+                        {icon: "fas fa-spa", title: "Flowering", content: "They have large, bell-shaped flowers, white or yellowish-white with faint pink lines."},
+                        {icon: "fas fa-shield-alt", title: "Defenses", content: "They have dense thorns (up to 5 cm long) that cover the stems and prevent herbivores from devouring them."}
+                    ]
+                },
+                img: "217a3433-11b9-423f-9074-757a61aa53f0.jpg"
+            },
+            nopal: {
+                name: "Huizache",
+                sciName: "Vachellia farnesiana.",
+                esDesc: {
+                    title: "Vinorama",
+                    content: `<p>El huizache es un árbol o arbusto espinoso y perennifolio nativo 
+                        de América, muy resistente a la sequía y a suelos pobres. Alcanza entre 3 y 10 metros de altura y es reconocido por sus
+                         características flores amarillas en forma de pompón y su gran valor ecológico.</p>`,
+                    facts: [
+                        {icon: "fas fa-utensils", title: "Usos culinarios", content: "Las vainas jóvenes y tiernas (ricas en fibra y proteína) se consumen hervidas, asadas o en caldillos. Al madurar, las semillas se secan y muelen para obtener harina de huizache, utilizada tradicionalmente en panadería."},
+                        {icon: "fas fa-clinic-medical", title: "Propiedades", content: "Es altamente valorado por sus propiedades medicinales para aliviar malestares estomacales y respiratorios, su uso artesanal en la elaboración de tintes o perfumes, y su gran capacidad para restaurar suelos degradados."},
+                        {icon: "fas fa-seedling", title: "Cultivo", content: "Se propaga principalmente por semilla (con tratamiento en agua caliente), crece en suelos pobres, áridos y pedregososy requiere poca agua y tolera sequías extremas una vez establecido."},
+                        {icon: "fas fa-history", title: "Historia", content: "Su nombre proviene del náhuatl huixachin, que significa planta con abundantes espinas. Ha sido clave en la medicina tradicional, la ecología y la industria a lo largo de los siglos."}
+                    ]
+                },
+                enDesc: {
+                    title: "Vinorama",
+                    content: `<p>The huizache is a thorny, evergreen tree or shrub native to the Americas, highly resistant to drought and poor soils. It reaches between 3 and 10 meters in height and is recognized for its distinctive pom-pom-shaped yellow flowers and its great ecological value.</p>`,
+                    facts: [
+                        {icon: "fas fa-utensils", title: "Culinary uses", content: "The young, tender pods (rich in fiber and protein) are eaten boiled, roasted, or in broths. When mature, the seeds are dried and ground to obtain huizache flour, traditionally used in baking."},
+                        {icon: "fas fa-clinic-medical", title: "Properties", content: "It is highly valued for its medicinal properties in relieving stomach and respiratory ailments, its artisanal use in the production of dyes or perfumes, and its great capacity to restore degraded soils."},
+                        {icon: "fas fa-seedling", title: "Cultivation", content: "It is propagated mainly by seed (with hot water treatment), grows in poor, arid and stony soils, requires little water and tolerates extreme droughts once established."},
+                        {icon: "fas fa-history", title: "History", content: "Its name comes from the Nahuatl word huixachin, which means plant with abundant thorns. It has been key in traditional medicine, ecology, and industry throughout the centuries."}
+                    ]
+                },
+                img: "1000026020.jpg"
+            },
+            pitahaya: {
+                name: "Nopal",
+                sciName: "Opuntia ficus-indica.",
+                esDesc: {
+                    title: "Nopal",
+                    content: `<p>El nopal es un cactus originario del continente americano, con su mayor diversidad en México. Es un alimento básico en la gastronomía mexicana y un superalimento valorado por su riqueza en fibra, vitaminas y minerales.</p>`,
+                    facts: [
+                        {icon: "fas fa-moon", title: "Floración", content: "Sus flores nacen en los bordes de las pencas, formando una corona de pétalos coloridos (amarillos, rosas, rojos o naranjas)."},
+                        {icon: "fas fa-apple-alt", title: "Fruto", content: "El fruto del nopal se conoce principalmente como tuna. Es un superalimento dulce y refrescante, rico en agua, fibra, vitamina C y antioxidantes. "},
+                        {icon: "fas fa-heartbeat", title: "Beneficios", content: "Destaca por controlar los niveles de azúcar en la sangre, reducir el colesterol malo , mejorar la digestión y el tránsito intestinal gracias a sus mucílagos (la famosa baba), y favorecer la pérdida de peso al generar saciedad."},
+                        {icon: "fas fa-industry", title: "Cultivo", content: "Requiere suelos bien drenados y climas cálidos a templados. La siembra se realiza plantando pencas maduras directamente en el suelo. "}
+                    ]
+                },
+                enDesc: {
+                    title: "Nopal",
+                    content: `<p>The prickly pear cactus is native to the Americas, with its greatest diversity found in Mexico. It is a staple food in Mexican cuisine and a superfood valued for its high fiber, vitamin, and mineral content.</p>
+                    `,
+                    facts: [
+                        {icon: "fas fa-moon", title: "Flowering", content: "Its flowers grow on the edges of the pads, forming a crown of colorful petals (yellow, pink, red, or orange)."},
+                        {icon: "fas fa-apple-alt", title: "Fruit", content: "The fruit of the nopal is primarily known as tuna. It is a sweet and refreshing superfood, rich in water, fiber, vitamin C, and antioxidants."},
+                        {icon: "fas fa-heartbeat", title: "Benefits", content: "It stands out for controlling blood sugar levels, reducing bad cholesterol, improving digestion and intestinal transit thanks to its mucilage (the famous slime), and promoting weight loss by generating satiety."},
+                        {icon: "fas fa-industry", title: "Cultivation", content: "It requires well-drained soil and warm to temperate climates. Planting is done by planting mature pads directly in the ground."}
+                    ]
+                },
+                img: "1000026119 (1).jpg"
+            },
+            mezquite: {
+                name: "Pitaya Dulce",
+                sciName: "Stenocereus thurberi.",
+                esDesc: {
+                    title: "Pitaya Dulce",
+                    content: `<p>Las pitayas son cactus de rápido crecimiento, perennes, terrestres, epífitos y trepadores. 
+                    Tienen tallos triangulares (de 3 lados, a veces de 4 o 5 lados), verdes, carnosos, articulados 
+                    y con muchas ramificaciones. </p><p>La pitaya dulce es un fruto silvestre endémico del Desierto de Sonora y zonas áridas del noroeste 
+                    de México.</p>`,
+                    facts: [
+                        {icon: "fas fa-tree", title: "Características", content: "Crece de forma columnar adoptando la forma de un árbol pequeño o arbusto muy ramificado. Sus tallos (brazos) crecen desde la base."},
+                        {icon: "fas fa-bread-slice", title: "Usos alimenticios", content: "La pitaya dulce (o fruta del dragón) es un superalimento versátil que se consume principalmente fresco, pero también se utiliza en repostería, bebidas y cosmética."},
+                        {icon: "fas fa-snowflake", title: "Resistencia", content: "Destaca por su alta resistencia al calor extremo y a la sequía prolongada, siendo capaz de sobrevivir en zonas de clima muy árido y cálido."},
+                        {icon: "fas fa-leaf", title: "Ecología", content: "Tiene un rol fundamental como fuente de alimento para la fauna silvestre en ecosistemas desérticos."}
+                    ]
+                },
+                enDesc: {
+                    title: "The Honey Tree",
+                    content: `<p>Pitayas are fast-growing, perennial cacti that can be terrestrial, epiphytic, and climbing. They have triangular (3-sided, sometimes 4 or 5-sided), green, fleshy, jointed stems with many branches.</p>
+                    <p>The sweet pitaya is a wild fruit endemic to the Sonoran Desert and arid zones of northwestern Mexico.</p>`,
+                    facts: [
+                        {icon: "fas fa-tree", title: "Characteristics", content: "It grows in a columnar fashion, taking the form of a small tree or highly branched shrub. Its stems (branches) grow from the base."},
+                        {icon: "fas fa-bread-slice", title: "Food uses", content: "The sweet pitaya (or dragon fruit) is a versatile superfood that is mainly eaten fresh, but is also used in baking, drinks and cosmetics."},
+                        {icon: "fas fa-snowflake", title: "Resistance", content: "It stands out for its high resistance to extreme heat and prolonged drought, being able to survive in areas with very arid and hot climates."},
+                        {icon: "fas fa-leaf", title: "Ecology", content: "It plays a fundamental role as a food source for wildlife in desert ecosystems."}
+                    ]
+                },
+                img: "1000026025.jpg"
+            },
+            yucca: {
+                name: "Palo Brea",
+                sciName: "Parkinsonia praecox.",
+                esDesc: {
+                    title: "Palo Brea",
+                    content: `<p>El palo brea es un árbol o arbusto nativo de las zonas áridas de América, presente en el norte de México y Sudamérica. </p>
+                    <p>Se distingue por su corteza y ramas completamente verdes, su intensa floración amarilla y su gran resistencia a la sequía</p>`,
+                    facts: [
+                        {icon: "fas fa-bug", title: "Simbiosis", content: "Sus raíces se asocian con bacterias fijadoras (como los rizobios), que transforman el nitrógeno del aire en nutrientes biodisponibles."},
+                        {icon: "fas fa-utensils", title: "Gastronomía", content: "Flores de color amarillo brillante, se consumen frescas en ensaladas para dar un toque de color y sabor sutil. También se utilizan como ingrediente en infusiones."},
+                        {icon: "fas fa-snowflake", title: "Resistencia", content: "Famoso por su extraordinaria resistencia a climas extremos. Sobrevive a sequías prolongadas, suelos pobres o salinos y temperaturas de hasta (-10°C)."},
+                        {icon: "fas fa-industry", title: "Aplicaciones", content: "Su resina (goma brea) se utiliza como espesante, emulsionante y estabilizante, siendo un sustituto directo y sustentable de la goma arábiga."}
+                    ]
+                },
+                enDesc: {
+                    title: "Sword-leaf Plant",
+                    content: `<p>The palo brea is a tree or shrub native to the arid zones of America, present in northern Mexico and South America.</p>
+                    <p>It is distinguished by its completely green bark and branches, its intense yellow flowering, and its great resistance to drought.</p>`,
+                    facts: [
+                        {icon: "fas fa-bug", title: "Symbiosis", content: "Their roots associate with nitrogen-fixing bacteria (such as rhizobia), which transform nitrogen from the air into bioavailable nutrients."},
+                        {icon: "fas fa-utensils", title: "Gastronomy", content: "Bright yellow flowers, eaten fresh in salads to add a touch of color and subtle flavor. They are also used as an ingredient in infusions."},
+                        {icon: "fas fa-snowflake", title: "Resistance", content: "Famous for its extraordinary resistance to extreme climates. It survives prolonged droughts, poor or saline soils, and temperatures as low as -10°C."},
+                        {icon: "fas fa-industry", title: "Applications", content: "Its resin (gum brea) is used as a thickener, emulsifier and stabilizer, being a direct and sustainable substitute for gum arabic."}
+                    ]
+                },
+                img: "1000026118.jpg"
+            },
+            copal: {
+                name: "Garambullo ",
+                sciName: "Myrtillocactus geometrizans.",
+                esDesc: {
+                    title: "Garambullo",
+                    content: `<p>El garambullo es un cacto arborescente endémico de México, muy famoso tanto por su imponente silueta en el paisaje semidesértico como por su delicioso fruto.</p>
+                    `,
+                    facts: [
+                        {icon: "fas fa-spa", title: "Frutos", content: "Parecido a un arándano o mora azul en tamaño y color morado oscuro, destaca por su alto nivel de antioxidantes (superior al de los arándanos), su dulzor y su disponibilidad durante el verano."},
+                        {icon: "fas fa-history", title: "Tradición", content: "Su fruto y flor son elementos fundamentales en la herencia gastronómica y biocultural de las comunidades rurales del semidesierto mexicano."},
+                        {icon: "fas fa-clinic-medical", title: "Medicina", content: "En la medicina tradicional y científica, destaca por ser un potente antioxidante rico en vitamina C y polifenoles. "},
+                        {icon: "fas fa-tree", title: "Ecología", content: "Es una especie clave del semidesierto que frena la erosión, sirve como cerco vivo, es una fuente de alimento para polinizadores y aves, y destaca por su alta resistencia a la sequía y rusticidad."}
+                    ]
+                },
+                enDesc: {
+                    title: "Sacred Tree",
+                    content: `<p>The garambullo is a tree-like cactus endemic to Mexico, very famous both for its imposing silhouette in the semi-desert landscape and for its delicious fruit.</p>
+                    `,
+                    facts: [
+                        {icon: "fas fa-spa", title: "Fruits", content: "Similar in size and dark purple to a blueberry or cranberry, it stands out for its high level of antioxidants (higher than that of blueberries), its sweetness, and its availability during the summer."},
+                        {icon: "fas fa-history", title: "Tradition", content: "Its fruit and flower are fundamental elements in the gastronomic and biocultural heritage of the rural communities of the Mexican semi-desert."},
+                        {icon: "fas fa-clinic-medical", title: "Medicine", content: "In traditional and scientific medicine, it stands out for being a powerful antioxidant rich in vitamin C and polyphenols."},
+                        {icon: "fas fa-tree", title: "Ecology", content: "It is a keystone species of the semi-desert that slows erosion, serves as a living fence, is a food source for pollinators and birds, and stands out for its high resistance to drought and hardiness."}
+                    ]
+                },
+                img: "1000026122.jpg"
+            },
+            choya: {
+                name: "Torote Rojo",
+                sciName: "Bursera microphylla.",
+                esDesc: {
+                    title: "Torote Rojo",
+                    content: `<p>Es un árbol o arbusto suculento endémico del Desierto Sonorense. Es nativo del noroeste de México, con amplia presencia en la península de Baja California.</p>
+                    `,
+                    facts: [
+                        {icon: "fas fa-exclamation-triangle", title: "Propiedades", content: "Su corteza y resina poseen compuestos químicos con propiedades antioxidantes, bactericidas y antifúngicas."},
+                        {icon: "fas fa-seedling", title: "Reproducción", content: "Se reproduce principalmente mediante semillas y esquejes. Por su naturaleza de árbol suculento, la reproducción asexual (esquejes o estacas) es la más rápida para formar raíces."},
+                        {icon: "fas fa-spa", title: "Floración", content: "Flores con pétalos triangulares de coloración crema, blanco o verde-amarillo pálido y son muy pequeñas (de 1 a 2 mm)."},
+                        {icon: "fas fa-home", title: "Hábitat", content: "Prospera de forma nativa en planicies, laderas, faldas de cerros y márgenes de arroyos con suelos pedregosos y bien drenados."}
+                    ]
+                },
+                enDesc: {
+                    title: "Jumping Cactus",
+                    content: `<p>It is a succulent tree or shrub endemic to the Sonoran Desert. It is native to northwestern Mexico with a widespread presence on the Baja California peninsula.</p>`,
+                    facts: [
+                        {icon: "fas fa-exclamation-triangle", title: "Properties", content: "Its bark and resin possess chemical compounds with antioxidant, bactericidal, and antifungal properties."},
+                        {icon: "fas fa-seedling", title: "Reproduction", content: "It reproduces mainly through seeds and cuttings. Due to its nature as a succulent tree, asexual reproduction (cuttings or stakes) is the fastest way to form roots."},
+                        {icon: "fas fa-spa", title: "Flowering", content: "Flowers with triangular petals of cream, white or pale green-yellow color and are very small (1 to 2 mm)."},
+                        {icon: "fas fa-home", title: "Habitat", content: "It thrives natively on plains, hillsides, foothills and stream banks with stony and well-drained soils."}
+                    ]
+                },
+                img: "1000026127.jpg"
+            }
+        };
+        
+        // Enhanced functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.querySelector('.main-header');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            const startTourBtn = document.getElementById('start-tour-btn');
+            const plantCards = document.querySelectorAll('.plant-card');
+            const modals = document.querySelectorAll('.modal');
+            const closeButtons = document.querySelectorAll('.close-modal');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                this.innerHTML = navLinks.classList.contains('active') ? 
+                    '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+            
+            // Start tour button - scroll to plants section
+            startTourBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('plants').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Open modal when plant card is clicked
+            plantCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const plantId = this.getAttribute('data-plant');
+                    const modal = document.getElementById(`${plantId}-modal`);
+                    const plant = plantData[plantId];
+                    
+                    if (plant) {
+                        // Populate modal header
+                        modal.querySelector('.modal-header h2').innerHTML = `${plant.name} <span class="scientific-name">(${plant.sciName})</span>`;
+                        
+                        // Set modal image
+                        const modalImg = modal.querySelector('.modal-image img');
+                        modalImg.src = plant.img;
+                        modalImg.alt = plant.name;
+                        
+                        // Populate Spanish content
+                        const esTab = modal.querySelector('#es-' + plantId);
+                        if (esTab) {
+                            esTab.querySelector('h3').textContent = plant.esDesc.title;
+                            esTab.querySelector('.description').innerHTML = `
+                                ${plant.esDesc.content}
+                                <div class="plant-facts">
+                                    ${plant.esDesc.facts.map(fact => `
+                                        <div class="fact-card">
+                                            <h4><i class="${fact.icon}"></i> ${fact.title}</h4>
+                                            <p>${fact.content}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `;
+                        }
+                        
+                        // Populate English content
+                        const enTab = modal.querySelector('#en-' + plantId);
+                        if (enTab) {
+                            enTab.querySelector('h3').textContent = plant.enDesc.title;
+                            enTab.querySelector('.description').innerHTML = `
+                                ${plant.enDesc.content}
+                                <div class="plant-facts">
+                                    ${plant.enDesc.facts.map(fact => `
+                                        <div class="fact-card">
+                                            <h4><i class="${fact.icon}"></i> ${fact.title}</h4>
+                                            <p>${fact.content}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `;
+                        }
+                    }
+                    
+                    // Show modal with animation
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                    setTimeout(() => {
+                        modal.classList.add('show');
+                    }, 10);
+                });
+            });
+            
+            // Close modal when X is clicked
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    modal.classList.remove('show');
+                    setTimeout(() => {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }, 300);
+                });
+            });
+            
+            // Close modal when clicking outside content
+            modals.forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('show');
+                        setTimeout(() => {
+                            this.style.display = 'none';
+                            document.body.style.overflow = 'auto';
+                        }, 300);
+                    }
+                });
+            });
+            
+            // Tab functionality
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    const tabContent = document.getElementById(tabId);
+                    const tabContainer = this.closest('.language-tabs');
+                    
+                    // Remove active class from all buttons and contents in this tab group
+                    tabContainer.querySelectorAll('.tab-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    tabContainer.parentElement.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked button and corresponding content
+                    this.classList.add('active');
+                    tabContent.classList.add('active');
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
